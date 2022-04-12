@@ -31,6 +31,8 @@ There are currently just a few new commands, accessible from TI BASIC.
 ## Switching cartridges with buttons
 The two buttons S3 and S2 can be used to change cartridge images. Changing the cartridge image happens on the fly and normally requires resetting the console to be able to actually use the newly selected cartridge.
 
+The default ROM image is cartridge image 0. You can return to it by powering the system up again, or by first resetting the board and then the computer.
+
 ## Current cartridge set
 The current prototypes ship with the following cartridge images preloaded for testing.
 
@@ -42,3 +44,4 @@ The available cartridges
 
 <img width="727" alt="Screenshot 2022-04-12 at 8 49 31" src="https://user-images.githubusercontent.com/18168418/162889780-8368c88e-f212-42d9-9f93-8dd63daf829c.png">
 
+The list is currently longer than what fits on the screen, image 0 is the default TI BASIC extension.
