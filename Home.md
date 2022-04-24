@@ -3,10 +3,11 @@
 Use the sidebar on the right to check out the other pages of this wiki.
 
 TODO list for material to be added:
-- Updating firmware
 - SSD1306 type screen support
 - On-board TI Basic documentation
-
+- Explain diagnostic mode
+- Explain SCD1 drive
+- **DONE** Updating firmware
 
 ## Buttons and LEDs
 
