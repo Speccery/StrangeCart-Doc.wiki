@@ -4,7 +4,12 @@ Use the sidebar on the right to check out the other pages of this wiki.
 
 ### The current firmware
 
-The current recommended file is **firmware-2022-05-18.bin**
+The current recommended file is **firmware-2022-06-16.bin**
+
+* Support for system GROM override, GRAM type behaviour in the StrangeCart modified MiniMemory cartridge. New CALL GRAM(X) command.
+* Minor bug fixes.
+
+Comments for **firmware-2022-05-18.bin**
 * Runs at 150MHz
 * TI Basic extension, i.e. go to TI Basic with menu option 1 and type commands there
   * Adds ability to list files stored in onboard storage, only works for SCD1: CALL DIR
@@ -16,8 +21,8 @@ There are several different firmware versions available [here](https://github.co
 ### TODO list for material to be added ###
 - SSD1306 type screen support
 - On-board TI Basic documentation
-- Explain diagnostic mode
-- Explain SCD1 drive
+- **DONE** Explain diagnostic mode
+- **DONE** Explain SCD1 drive
 - **DONE** Updating firmware
 
 ## Buttons and LEDs
