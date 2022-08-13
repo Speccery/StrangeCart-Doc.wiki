@@ -7,7 +7,7 @@ Use the sidebar on the right to check out the other pages of this wiki.
 The current recommended file is **firmware-2022-08-13.bin**
 * Support for "streaming cartridge mode" to support very large cartridges with sequential access patterns.
 * In order to use test this, I also uploaded to the repository an image containing the Bad Apple demo for the external flash chip, look for the file **flash_image-bad-apple.bin**
-* Note that if you want to test this new capability, in order to update the external flash chip issue the following commands from the StrangeCart's command port (access via USB serial port):
+* Note that if you want to test this new capability, in order to update the external flash chip issue the following commands from the StrangeCart's command port (access via USB serial port, see further details on [this page in this wiki](https://github.com/Speccery/StrangeCart-Doc/wiki/3.-Uploading-a-cartridge-image-file,-USB-serial-port-access) ).
   * flash_erase 0 100000
   * check
   * xdl
