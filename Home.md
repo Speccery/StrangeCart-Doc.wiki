@@ -2,9 +2,19 @@
 
 Use the sidebar on the right to check out the other pages of this wiki.
 
-### The current firmware
+## The current firmware
 
-The current recommended file is **firmware-2022-08-13.bin**
+### The current firmware file is **firmware-2023-04-09.bin**
+* Significant internal refactoring, moving more code to C++.
+* Basic **INPUT** command has been implemented much more comprehensively with a new line editor. The line editor is going to be used for other things in the future. Currently it is still somewhat limited. It supports command history, navigating up/down will bring old entries back. The line editor runs on the ARM. Some limitations: the code does not properly handle multiline (long) input yet, and the input string length is currently limited to 40 characters. I will work on removing these limitations. Unlike before, input prompts and multiple variable input are handled "properly". Need more testing.
+* When starting a Basic program with **CALL RUN** the color table is properly initialised the same way as with TI-Basic. This fixes color errors with some Basic games and other programs.
+* FCTN+4 is used in normal TI-Basic to stop a running program. Now this standard way to stop a program is also supported by the StrangeCart Basic. Note that there is a caveat: the keys are only checked when the Basic program is checking the keyboard with INPUT or CALL KEY. This is is since checking the keys takes an eternity (requires the ARM code to ask the TMS9900 to do a keyboard scan - like every transition from ARM to TMS9900 takes a long time from the ARM's point of view). Thus the stop condition is only checked when the keyboard is scanned anyway.
+* The **CALL DIR** output is slightly improved and a little less verbose. "Call dir" is used to list the contents of the SCD1 drive. For each file the name, flags (2 hex digits) and size are shown.
+* Not really visible to the user, but the new firmware has new manufacturing testing features which make it easier for me to test that the boards work properly.
+* This version has not been tested much yet!
+
+
+### Comments for **firmware-2022-08-13.bin**
 * Support for "streaming cartridge mode" to support very large cartridges with sequential access patterns.
 * In order to use test this, I also uploaded to the repository an image containing the Bad Apple demo for the external flash chip, look for the file **flash_image-bad-apple.bin**
 * Note that if you want to test this new capability, in order to update the external flash chip issue the following commands from the StrangeCart's command port (access via USB serial port, see further details on [this page in this wiki](https://github.com/Speccery/StrangeCart-Doc/wiki/3.-Uploading-a-cartridge-image-file,-USB-serial-port-access) ).
@@ -14,11 +24,11 @@ The current recommended file is **firmware-2022-08-13.bin**
   * The first command erases the first megabyte of the external flash. Do not erase the entire chip, or you will loose any content saved into the SCD1 drive. The second command does an empty check. The first 5 megabytes should be empty. The final command **xdl** puts the StrangeCart into a mode where you can send a new flash image with XMODEM.
 * This firmware has not been tested otherwise, but also the Basic interpreter contains some bug fixes.
 
-The comments for **firmware-2022-06-16.bin**
+### The comments for **firmware-2022-06-16.bin**
 * Support for system GROM override, GRAM type behaviour in the StrangeCart modified MiniMemory cartridge. New CALL GRAM(X) command.
 * Minor bug fixes.
 
-Comments for **firmware-2022-05-18.bin**
+### Comments for **firmware-2022-05-18.bin**
 * Runs at 150MHz
 * TI Basic extension, i.e. go to TI Basic with menu option 1 and type commands there
   * Adds ability to list files stored in onboard storage, only works for SCD1: CALL DIR
