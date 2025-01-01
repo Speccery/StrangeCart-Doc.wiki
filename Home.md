@@ -4,7 +4,24 @@ Use the sidebar on the right to check out the other pages of this wiki.
 
 ## The current firmware
 
-### The current firmware file is **firmware-2023-04-09.bin**
+### The current firmware file is **firmware-2024-12-31.bin**
+* Major update. I have worked a lot on the Basic interpreter but there are also other updates.
+* Renamed the StrangeCart RAM BASIC program storage to STRA from STRANGE. So if you want to save the currently loaded TI BASIC program into the working RAM of BASIC on the strangecart side, this can be done with **SAVE STRA.A** In this STRA is the device name and A the filename which is ignored as the StrangeCart Basic only holds one program at a time in memory. Note that there is still the permanent SCD1 drive.
+* StrangeCart BASIC now has an interactive mode which can be entered from TI BASIC using **CALL BASIC**.
+* There is a known issue with initalization the interactive mode BASIC environment. The issue can be avoided by loading any BASIC program into the memory of the StrangeCart:
+  * While still in TI BASIC, write a simple program such as:
+  * **10 REM HELLO**
+  * Save the program into the Basic working area:
+  * **SAVE STRA.A**
+  * Enter interactive mode:
+  * **CALL BASIC**
+  * Save the program as a template to the SCD1 drive (note that the SCD1 drive is case sensitive for filenames):
+  * **SAVE "a.sc"** 
+  * Note in the above that the StrangeCart interactive mode can only access the SCD1 drive currently and it is implied. Filenames need to be in quotes to avoid the filename becoming tokenized and corrupted that way.
+* For more information look at the new documentation page 8.
+
+
+### Comments for **firmware-2023-04-09.bin**
 * Significant internal refactoring, moving more code to C++.
 * Basic **INPUT** command has been implemented much more comprehensively with a new line editor. The line editor is going to be used for other things in the future. Currently it is still somewhat limited. It supports command history, navigating up/down will bring old entries back. The line editor runs on the ARM. Some limitations: the code does not properly handle multiline (long) input yet, and the input string length is currently limited to 40 characters. I will work on removing these limitations. Unlike before, input prompts and multiple variable input are handled "properly". Need more testing.
 * When starting a Basic program with **CALL RUN** the color table is properly initialised the same way as with TI-Basic. This fixes color errors with some Basic games and other programs.
